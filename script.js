@@ -16,7 +16,7 @@ const displayDrinks = (drinksData) => {
         <p>${drinks.strInstructions.slice(0, 15)}...</p>
         <div class="drinks-button-container">
             <button type="button" class="add-to-group-button">Add to group</button>
-            <button>Details</button>
+            <button type="button" class="details-button">Details</button>
         </div>
         `
 
@@ -26,6 +26,17 @@ const displayDrinks = (drinksData) => {
         addToGroupButton.addEventListener("click", () => {
             handleAddToGroup(drinks.strDrink, addToGroupButton);
         });
+
+        const detailsButton = div.querySelector(".details-button");
+        detailsButton.addEventListener("click", () => {
+            fetch(`https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${drinks.idDrink}`)
+                .then(res => res.json())
+                .then(data => {
+                    const drink = data.drinks[0];
+                    handleShowModal(drink.strDrinkThumb, drink.strDrink, drink.strCategory, drink.strInstructions, drink.strIngredient1, drink.strIngredient2, drink.strIngredient3);
+                })
+                .catch(err => console.log(err));
+        })
     });
 }
 
@@ -45,7 +56,41 @@ const handleAddToGroup = (drinkName, button) => {
         countElement.innerText = count;
         button.disabled = true;
     }
-    else{
+    else {
         alert("Can't add more than 7 drinks");
     }
+}
+
+const handleShowModal = (photo, name, category, instructions, ingredient1, ingredient2, ingredient3) => {
+    // console.log(name, category, instructions, ingredient1, ingredient2, ingredient3);
+    const body = document.getElementById("body-container");
+    const oldDialog = document.getElementById("exampleDialogDark");
+    if (oldDialog) {
+        oldDialog.parentElement.remove();
+    }
+
+    const div = document.createElement("div");
+    div.innerHTML = `
+    <dialog class="dialog" id="exampleDialogDark" aria-labelledby="exampleDialogDarkLabel" data-bs-theme="dark">
+  <div class="dialog-header">
+    <h1 class="dialog-title" id="exampleDialogDarkLabel">Drink Details</h1>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <div class="dialog-body">
+    <img src=${photo} alt=${name} width="200" height="200"></img>
+    <h4>Name: ${name}</h4>
+    <h5>Category: ${category}</h5>
+    <p>Instructions: ${instructions}</p>
+    <p>Ingredient 1: ${ingredient1}</p>
+    <p>Ingredient 2: ${ingredient2}</p>
+    <p>Ingredient 3: ${ingredient3}</p>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+  </div>
+</dialog>
+    `
+
+    body.appendChild(div);
+    document.getElementById("exampleDialogDark").showModal();
 }
