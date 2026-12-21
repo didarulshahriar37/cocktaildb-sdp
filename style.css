@@ -19,7 +19,7 @@
     height: 40px;
 }
 
-.cards-container{
+.drinks-section{
     width: 70%;
 }
 
@@ -38,4 +38,21 @@
 .cart-heading{
     display: flex;
     justify-content: center;
+}
+
+.drinks-card-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.drinks-card{
+    padding: 20px;
+    box-shadow: 6px 6px 15px #00000040;
+}
+
+.drinks-button-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
