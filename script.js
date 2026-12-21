@@ -5,6 +5,13 @@ fetch("https://www.thecocktaildb.com/api/json/v1/1/search.php?f=a")
 
 const displayDrinks = (drinksData) => {
     const container = document.getElementById("drinks-card-container");
+    container.innerHTML = "";
+
+    if (!drinksData) {
+        container.innerHTML = "<h4>Not found</h4>";
+        return;
+    }
+
     drinksData.forEach(drinks => {
         // console.log(drinks);
         const div = document.createElement("div");
@@ -39,6 +46,23 @@ const displayDrinks = (drinksData) => {
         })
     });
 }
+
+const searchDrinks = () => {
+    const searchInput = document.querySelector(".search-bar");
+    const searchText = searchInput.value.trim();
+
+    fetch(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchText)}`)
+        .then(res => res.json())
+        .then(data => displayDrinks(data.drinks))
+        .catch(err => console.log(err));
+}
+
+document.querySelector(".search-button").addEventListener("click", searchDrinks);
+document.querySelector(".search-bar").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        searchDrinks();
+    }
+});
 
 const handleAddToGroup = (drinkName, button) => {
     // console.log(drinkName);
