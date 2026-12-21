@@ -23,8 +23,9 @@
     width: 70%;
 }
 
-.cart-container{
+.cart-section{
     width: 30%;
+    align-self: flex-start;
     box-shadow: 6px 6px 15px #00000040;
 }
 

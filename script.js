@@ -15,11 +15,37 @@ const displayDrinks = (drinksData) => {
         <h5>${drinks.strCategory}</h5>
         <p>${drinks.strInstructions.slice(0, 15)}...</p>
         <div class="drinks-button-container">
-            <button>Add to group</button>
+            <button type="button" class="add-to-group-button">Add to group</button>
             <button>Details</button>
         </div>
         `
 
         container.appendChild(div);
+
+        const addToGroupButton = div.querySelector(".add-to-group-button");
+        addToGroupButton.addEventListener("click", () => {
+            handleAddToGroup(drinks.strDrink, addToGroupButton);
+        });
     });
+}
+
+const handleAddToGroup = (drinkName, button) => {
+    // console.log(drinkName);
+    const container = document.getElementById("cart-container");
+    const countElement = document.getElementById("count");
+    let count = parseInt(countElement.innerText);
+    const div = document.createElement("div");
+    div.innerHTML = `
+    <h4>Name: ${drinkName}</h4>
+    <hr>
+    `
+    if (count < 7) {
+        container.appendChild(div);
+        count++;
+        countElement.innerText = count;
+        button.disabled = true;
+    }
+    else{
+        alert("Can't add more than 7 drinks");
+    }
 }
